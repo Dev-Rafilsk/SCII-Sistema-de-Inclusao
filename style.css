@@ -1,0 +1,184 @@
+:root {
+    --cor-primaria: #2639e6; 
+    --cor-primaria-clara: #9cd9e4;
+    --cor-fundo: #b3f4ff;
+    --cor-texto: #2639e6;
+    --cor-texto-secundario: #0445c7;
+    --cor-alerta: #f59e0b;
+    --sombra-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(181, 235, 248);
+    padding: 20px 40px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+.logo-icone {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+.marca-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.marca-textos {
+    display: flex;
+    flex-direction: column;
+}
+.logo-titulo {
+    font-size: 2.5em;
+    font-weight: 900;
+    color: var(--cor-primaria);
+    line-height: 1;
+    letter-spacing: -1px;
+}
+.logo-subtitulo {
+    font-size: 0.65em;
+    font-weight: 800;
+    color: var(--cor-texto-secundario);
+    line-height: 1.1;
+}
+.relogio {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: var(--cor-texto-secundario);
+}
+.conteudo-principal {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+.coluna-sistema {
+    width: 70%;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    overflow-y: auto;
+}
+.coluna-vlibras {
+    width: 30%;
+    pointer-events: none; 
+}
+.chamada-card {
+    background: white;
+    padding: 50px 60px;
+    border-radius: 30px;
+    box-shadow: var(--sombra-card);
+    text-align: center;
+    border-left: 10px solid var(--cor-primaria);
+}
+.chamada-card.nova-chamada {
+    animation: pulsoAtencao 1.2s ease-out;
+}
+
+@keyframes pulsoAtencao {
+    0% { transform: scale(1); box-shadow: var(--sombra-card); }
+    15% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(16, 185, 129, 0.2); }
+    100% { transform: scale(1); box-shadow: var(--sombra-card); }
+}
+.info-local {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--cor-texto-secundario);
+    text-transform: uppercase;
+}
+.nome-paciente-container {
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.nome-paciente {
+    font-size: 5.5em;
+    font-weight: 900;
+    color: var(--cor-texto);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+.marcador-surdez {
+    font-size: 1em;
+    font-weight: 800;
+    background-color: var(--cor-alerta);
+    color: white;
+    padding: 8px 25px;
+    border-radius: 50px;
+    display: none;
+    text-transform: uppercase;
+}
+.info-medico {
+    font-size: 1.5em;
+    color: var(--cor-texto-secundario);
+    font-weight: 600;
+}
+.area-historico {
+    background: white;
+    padding: 15px 40px;
+    border-radius: 20px;
+    box-shadow: var(--sombra-card);
+}
+.area-historico h2 {
+    font-size: 1.2em;
+    color: var(--cor-texto-secundario);
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--cor-fundo);
+    padding-bottom: 5px;
+}
+.lista-historico {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.historico-item {
+    background-color: var(--cor-fundo);
+    padding: 15px 25px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid var(--cor-texto-secundario);
+    animation: fadeInDown 0.4s ease-out;
+}
+.historico-item.surdo {
+    border-left-color: var(--cor-alerta);
+}
+.historico-nome {
+    font-weight: 800;
+    font-size: 1.2em;
+}
+.historico-detalhes {
+    font-size: 1em;
+    color: var(--cor-texto-secundario);
+    font-weight: 600;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

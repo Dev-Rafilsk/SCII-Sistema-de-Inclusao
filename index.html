@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCII | Sistema de Chamadas Inteligente Inclusiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+</head>
+<body>
+    <div id="vlibras-container">
+        <div vw class="enabled">
+            <div vw-access-button class="active"></div>
+            <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="cabecalho">
+            <div class="marca-container">
+                <img src="favicon-96x96.png" alt="Logo SCII" class="logo-icone">
+                <div class="marca-textos">
+                    <div class="logo-titulo">SCII</div>
+                    <div class="logo-subtitulo">SISTEMA DE CHAMADAS<br>INTELIGENTE INCLUSIVA</div>
+                </div>
+            </div>
+            <div class="relogio" id="relogio">00:00:00</div>
+        </header>
+
+        <div class="conteudo-principal">
+            
+            <main class="coluna-sistema">
+                
+                <div class="chamada-card" id="cardPrincipal">
+                    <div class="info-local" id="localAtendimento">Aguardando...</div>
+                    <div class="nome-paciente-container">
+                        <span id="nomeExibicao" class="nome-paciente">----</span>
+                        <span id="marcadorSurdez" class="marcador-surdez" title="Atenção Visual">🧏‍♂️ Atenção Visual</span>
+                    </div>
+                    <div class="info-medico" id="especialista">----</div>
+                </div>
+
+                <section class="area-historico">
+                    <h2>Chamadas Recentes</h2>
+                    <ul id="listaHistorico" class="lista-historico">
+                        </ul>
+                </section>
+
+            </main>
+
+            <aside class="coluna-vlibras">
+                </aside>
+
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
